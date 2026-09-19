@@ -54,20 +54,16 @@ Adds a custom Google Sheets top-bar menu (**🎤 Karaoke Club Tools**) that runs
 ---
 
 ## 3. End-to-End Workflow
-[ Applicant Submits Google Form ]
-               │
-               ▼
-   Logs to 'Responses 2026-2027'
-               │
-               ▼
-    Trigger: onFormSubmit(e)
-               │
-      ├── Calculate Grade Standing (Utils.gs)
-      ├── Append Structured Record to 'Members' Tab
-      └── Dispatch Welcome Email + Discord Link (MailApp)
-               │
-               ▼
-[ Manual Sync via 'Karaoke Club Tools' Menu ]
-               │
-               ▼
- Upsert Google Contacts & Apply Group Tags (ContactSync.gs)
+```mermaid
+flowchart TD
+    A[Applicant Submits Google Form] --> B[Logs to Responses 2026-2027]
+    B --> C[Trigger: onFormSubmit]
+    
+    subgraph Trigger Processing
+        C --> D[Calculate Grade Standing - Utils.gs]
+        C --> E[Append Structured Record to Members Tab]
+        C --> F[Dispatch Welcome Email + Discord Link - MailApp]
+    end
+    
+    F --> G[Manual Sync via Karaoke Club Tools Menu]
+    G --> H[Upsert Google Contacts & Apply Group Tags - ContactSync.gs]
